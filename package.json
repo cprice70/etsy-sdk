@@ -1,0 +1,31 @@
+{
+  "name": "@cprice70/etsy-sdk",
+  "version": "0.0.1",
+  "description": "Shared Etsy API client and validation for CLI, MCP server, and web app",
+  "type": "module",
+  "main": "build/index.js",
+  "types": "build/index.d.ts",
+  "exports": {
+    ".": "./build/index.js"
+  },
+  "files": ["build"],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cprice70/etsy-sdk"
+  },
+  "author": "cprice70",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
