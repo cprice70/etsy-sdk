@@ -1,12 +1,22 @@
 import { ValidationResult } from './types.js';
 
-export function validateReceiptId(value: unknown): ValidationResult {
+/**
+ * Valid carrier names for shipment tracking.
+ * @public
+ */
+export const VALID_CARRIERS = ['USPS', 'UPS', 'FedEx', 'DHL', 'Etsy'] as const;
+
+/**
+ * Helper to validate positive integer values.
+ * @internal
+ */
+function validatePositiveInteger(value: unknown, fieldName: string): ValidationResult {
   const parsed = typeof value === 'string' ? parseInt(value, 10) : value;
 
   if (!Number.isInteger(parsed) || (parsed as number) <= 0) {
     return {
       valid: false,
-      error: 'Receipt ID must be a positive integer',
+      error: `${fieldName} must be a positive integer`,
     };
   }
 
@@ -16,20 +26,12 @@ export function validateReceiptId(value: unknown): ValidationResult {
   };
 }
 
+export function validateReceiptId(value: unknown): ValidationResult {
+  return validatePositiveInteger(value, 'Receipt ID');
+}
+
 export function validateShipmentId(value: unknown): ValidationResult {
-  const parsed = typeof value === 'string' ? parseInt(value, 10) : value;
-
-  if (!Number.isInteger(parsed) || (parsed as number) <= 0) {
-    return {
-      valid: false,
-      error: 'Shipment ID must be a positive integer',
-    };
-  }
-
-  return {
-    valid: true,
-    parsed: parsed as number,
-  };
+  return validatePositiveInteger(value, 'Shipment ID');
 }
 
 export function validateTrackingNumber(value: unknown): ValidationResult {
@@ -56,8 +58,6 @@ export function validateTrackingNumber(value: unknown): ValidationResult {
 }
 
 export function validateCarrierName(value: unknown): ValidationResult {
-  const validCarriers = ['USPS', 'UPS', 'FedEx', 'DHL', 'Etsy'];
-
   if (typeof value !== 'string') {
     return {
       valid: false,
@@ -65,10 +65,10 @@ export function validateCarrierName(value: unknown): ValidationResult {
     };
   }
 
-  if (!validCarriers.includes(value)) {
+  if (!VALID_CARRIERS.includes(value as any)) {
     return {
       valid: false,
-      error: `Carrier must be one of: ${validCarriers.join(', ')}`,
+      error: `Carrier must be one of: ${VALID_CARRIERS.join(', ')}`,
     };
   }
 

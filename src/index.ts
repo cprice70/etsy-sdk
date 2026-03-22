@@ -13,6 +13,7 @@ export {
   validateShipmentId,
   validateTrackingNumber,
   validateCarrierName,
+  VALID_CARRIERS,
 } from './validators/receipt.js';
 export type { ValidationResult } from './validators.js';
 
