@@ -1,6 +1,7 @@
 /**
  * Shipment tracking code for a receipt.
- * Part of a Shipment when tracking is provided.
+ * Contains tracking information for a shipped package.
+ * Supports additional Etsy API fields via the [key: string] escape hatch for forward compatibility.
  */
 export interface ShipmentTrackingCode {
   tracking_code?: string;
@@ -11,7 +12,8 @@ export interface ShipmentTrackingCode {
 
 /**
  * Shipment information for a receipt.
- * Associated with a receipt to track package delivery.
+ * Represents package delivery tracking details associated with an order.
+ * Supports additional Etsy API fields via the [key: string] escape hatch for forward compatibility.
  */
 export interface Shipment {
   shipment_id?: number;
@@ -24,7 +26,8 @@ export interface Shipment {
 
 /**
  * Transaction details within a receipt.
- * Represents a line item in an order.
+ * Represents a single line item (product) within an order.
+ * Supports additional Etsy API fields via the [key: string] escape hatch for forward compatibility.
  */
 export interface Transaction {
   transaction_id?: number;
@@ -32,7 +35,6 @@ export interface Transaction {
   description?: string;
   seller_user_id?: number;
   buyer_user_id?: number;
-  create_timestamp?: number;
   created_timestamp?: number;
   price?: number;
   currency_code?: string;
@@ -43,7 +45,9 @@ export interface Transaction {
 
 /**
  * Receipt for an order sold through Etsy.
- * Contains transaction details and shipment tracking.
+ * Contains the buyer's shipping address, payment details, and all transaction line items.
+ * receipt_id is the unique identifier and must always be present in valid Receipt objects.
+ * Supports additional Etsy API fields via the [key: string] escape hatch for forward compatibility.
  */
 export interface Receipt {
   receipt_id: number;
