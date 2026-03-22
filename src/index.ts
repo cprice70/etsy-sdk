@@ -8,6 +8,12 @@ export {
   validateDescription,
   validateState
 } from './validators.js';
+export {
+  validateReceiptId,
+  validateShipmentId,
+  validateTrackingNumber,
+  validateCarrierName,
+} from './validators/receipt.js';
 export type { ValidationResult } from './validators.js';
 
 export type {
