@@ -104,4 +104,51 @@ describe('EtsyClient Receipt Methods', () => {
       expect(client.call).toHaveBeenCalledWith('GET', '/application/shops/1/receipts/123/transactions');
     });
   });
+
+  describe('createReceiptShipment', () => {
+    it('creates a shipment for a receipt', async () => {
+      const shipmentData = {
+        tracking_code: 'ABC123',
+        carrier_name: 'USPS',
+      };
+
+      const mockResponse = {
+        shipment_id: 789,
+        receipt_id: 123,
+        tracking_code: { tracking_code: 'ABC123', carrier_name: 'USPS' },
+      };
+
+      vi.spyOn(client, 'call').mockResolvedValue(mockResponse);
+
+      const result = await client.createReceiptShipment(1, 123, shipmentData);
+
+      expect(result).toEqual(mockResponse);
+      expect(client.call).toHaveBeenCalledWith(
+        'POST',
+        '/application/shops/1/receipts/123/shipments',
+        { body: shipmentData }
+      );
+    });
+  });
+
+  describe('getReceiptShipment', () => {
+    it('retrieves a specific shipment for a receipt', async () => {
+      const mockShipment = {
+        shipment_id: 789,
+        receipt_id: 123,
+        tracking_code: { tracking_code: 'ABC123', carrier_name: 'USPS' },
+        created_timestamp: 1000,
+      };
+
+      vi.spyOn(client, 'call').mockResolvedValue(mockShipment);
+
+      const result = await client.getReceiptShipment(1, 123, 789);
+
+      expect(result).toEqual(mockShipment);
+      expect(client.call).toHaveBeenCalledWith(
+        'GET',
+        '/application/shops/1/receipts/123/shipments/789'
+      );
+    });
+  });
 });

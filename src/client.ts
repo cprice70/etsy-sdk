@@ -189,4 +189,34 @@ export class EtsyClient {
       ? response.results
       : [];
   }
+
+  /**
+   * Create a shipment (tracking info) for a receipt.
+   * @param shopId Shop ID
+   * @param receiptId Receipt ID
+   * @param shipmentData Shipment data with tracking info (tracking_code, carrier_name, tracking_number)
+   * @returns {Promise<Shipment>} Shipment object with created_timestamp
+   */
+  async createReceiptShipment(
+    shopId: number,
+    receiptId: number,
+    shipmentData: { tracking_code?: string; carrier_name?: string; tracking_number?: string }
+  ): Promise<any> {
+    return this.call(
+      'POST',
+      `/application/shops/${shopId}/receipts/${receiptId}/shipments`,
+      { body: shipmentData }
+    );
+  }
+
+  /**
+   * Retrieve a specific shipment for a receipt.
+   * @param shopId Shop ID
+   * @param receiptId Receipt ID
+   * @param shipmentId Shipment ID
+   * @returns {Promise<Shipment>} Shipment object with tracking information
+   */
+  async getReceiptShipment(shopId: number, receiptId: number, shipmentId: number): Promise<any> {
+    return this.call('GET', `/application/shops/${shopId}/receipts/${receiptId}/shipments/${shipmentId}`);
+  }
 }
