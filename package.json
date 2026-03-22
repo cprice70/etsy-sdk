@@ -1,6 +1,6 @@
 {
   "name": "@cprice70/etsy-sdk",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Shared Etsy API client and validation for CLI, MCP server, and web app",
   "type": "module",
   "main": "build/index.js",
