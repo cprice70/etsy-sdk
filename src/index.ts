@@ -21,5 +21,8 @@ export type {
   Listing,
   ListingPrice,
   Shop,
-  Receipt
+  Receipt,
+  Shipment,
+  Transaction,
+  ShipmentTrackingCode
 } from './types.js';
