@@ -142,4 +142,41 @@ export class EtsyClient {
       ? Math.floor(Date.now() / 1000) + tokens.expires_in
       : undefined;
   }
+
+  /**
+   * Retrieve all receipts for a shop.
+   * @param shopId Shop ID
+   * @param options Optional pagination options (limit, offset)
+   * @returns Array of receipts
+   */
+  async getShopReceipts(shopId: number, options?: { limit?: number; offset?: number }) {
+    const query: Record<string, string> = {};
+    if (options?.limit !== undefined) query.limit = options.limit.toString();
+    if (options?.offset !== undefined) query.offset = options.offset.toString();
+    const response = await this.call('GET', `/application/shops/${shopId}/receipts`, {
+      query: Object.keys(query).length > 0 ? query : undefined,
+    });
+    return (response as { results?: unknown[] }).results || [];
+  }
+
+  /**
+   * Retrieve a specific receipt for a shop.
+   * @param shopId Shop ID
+   * @param receiptId Receipt ID
+   * @returns Receipt object with transactions and shipments
+   */
+  async getReceipt(shopId: number, receiptId: number) {
+    return this.call('GET', `/application/shops/${shopId}/receipts/${receiptId}`);
+  }
+
+  /**
+   * Retrieve transactions for a specific receipt.
+   * @param shopId Shop ID
+   * @param receiptId Receipt ID
+   * @returns Array of transaction objects
+   */
+  async getShopReceiptTransactions(shopId: number, receiptId: number) {
+    const response = await this.call('GET', `/application/shops/${shopId}/receipts/${receiptId}/transactions`);
+    return (response as { results?: unknown[] }).results || [];
+  }
 }
