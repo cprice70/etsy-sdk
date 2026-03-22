@@ -49,6 +49,24 @@ describe('EtsyClient Receipt Methods', () => {
 
       expect(result).toEqual([]);
     });
+
+    it('handles missing results field gracefully', async () => {
+      vi.spyOn(client, 'call').mockResolvedValue({ /* no results field */ });
+      const result = await client.getShopReceipts(1);
+      expect(result).toEqual([]);
+    });
+
+    it('handles null results gracefully', async () => {
+      vi.spyOn(client, 'call').mockResolvedValue({ results: null });
+      const result = await client.getShopReceipts(1);
+      expect(result).toEqual([]);
+    });
+
+    it('handles undefined results gracefully', async () => {
+      vi.spyOn(client, 'call').mockResolvedValue({ results: undefined });
+      const result = await client.getShopReceipts(1);
+      expect(result).toEqual([]);
+    });
   });
 
   describe('getReceipt', () => {

@@ -1,3 +1,5 @@
+import { Receipt, Transaction } from './types/receipt.js';
+
 const BASE_URL = 'https://openapi.etsy.com/v3';
 const TOKEN_URL = 'https://api.etsy.com/v3/public/oauth/token';
 const REFRESH_THRESHOLD_SECONDS = 60;
@@ -147,36 +149,44 @@ export class EtsyClient {
    * Retrieve all receipts for a shop.
    * @param shopId Shop ID
    * @param options Optional pagination options (limit, offset)
-   * @returns Array of receipts
+   * @returns {Promise<Receipt[]>} Array of receipts for the shop
    */
-  async getShopReceipts(shopId: number, options?: { limit?: number; offset?: number }) {
+  async getShopReceipts(shopId: number, options?: { limit?: number; offset?: number }): Promise<Receipt[]> {
     const query: Record<string, string> = {};
     if (options?.limit !== undefined) query.limit = options.limit.toString();
     if (options?.offset !== undefined) query.offset = options.offset.toString();
     const response = await this.call('GET', `/application/shops/${shopId}/receipts`, {
       query: Object.keys(query).length > 0 ? query : undefined,
     });
-    return (response as { results?: unknown[] }).results || [];
+    // Return results array or empty array if structure differs from expected.
+    // This provides defensive programming against API changes.
+    return (response && typeof response === 'object' && 'results' in response && Array.isArray(response.results))
+      ? response.results
+      : [];
   }
 
   /**
-   * Retrieve a specific receipt for a shop.
+   * Retrieve a specific receipt for a shop with transaction and shipment details.
    * @param shopId Shop ID
    * @param receiptId Receipt ID
-   * @returns Receipt object with transactions and shipments
+   * @returns {Promise<Receipt>} Receipt object containing transactions and shipments
    */
-  async getReceipt(shopId: number, receiptId: number) {
-    return this.call('GET', `/application/shops/${shopId}/receipts/${receiptId}`);
+  async getReceipt(shopId: number, receiptId: number): Promise<Receipt> {
+    return this.call('GET', `/application/shops/${shopId}/receipts/${receiptId}`) as Promise<Receipt>;
   }
 
   /**
-   * Retrieve transactions for a specific receipt.
+   * Retrieve all transactions for a specific receipt.
    * @param shopId Shop ID
    * @param receiptId Receipt ID
-   * @returns Array of transaction objects
+   * @returns {Promise<Transaction[]>} Array of transaction line items in the receipt
    */
-  async getShopReceiptTransactions(shopId: number, receiptId: number) {
+  async getShopReceiptTransactions(shopId: number, receiptId: number): Promise<Transaction[]> {
     const response = await this.call('GET', `/application/shops/${shopId}/receipts/${receiptId}/transactions`);
-    return (response as { results?: unknown[] }).results || [];
+    // Return results array or empty array if structure differs from expected.
+    // This provides defensive programming against API changes.
+    return (response && typeof response === 'object' && 'results' in response && Array.isArray(response.results))
+      ? response.results
+      : [];
   }
 }
